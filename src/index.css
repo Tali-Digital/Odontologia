@@ -222,7 +222,11 @@ p {
 }
 
 /* Classes de Revelação com Rolagem */
-.fade-up, .fade-left, .fade-right, .zoom-in, .just-fade {
+.fade-up,
+.fade-left,
+.fade-right,
+.zoom-in,
+.just-fade {
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -234,40 +238,81 @@ p {
 .fade-left.is-visible {
   animation: fadeLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
+
 @keyframes fadeLeft {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .fade-right.is-visible {
   animation: fadeRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
+
 @keyframes fadeRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .zoom-in.is-visible {
   animation: zoomInReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
+
 @keyframes zoomInReveal {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .just-fade.is-visible {
   animation: justFade 1s ease forwards;
 }
+
 @keyframes justFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* Delays das animações */
-.delay-1 { animation-delay: 0.15s !important; }
-.delay-2 { animation-delay: 0.3s !important; }
-.delay-3 { animation-delay: 0.45s !important; }
-.delay-4 { animation-delay: 0.6s !important; }
+.delay-1 {
+  animation-delay: 0.15s !important;
+}
+
+.delay-2 {
+  animation-delay: 0.3s !important;
+}
+
+.delay-3 {
+  animation-delay: 0.45s !important;
+}
+
+.delay-4 {
+  animation-delay: 0.6s !important;
+}
 
 /* Grid Background */
 .grid-bg {
@@ -2651,7 +2696,7 @@ p {
   .tali-switch-main {
     grid-template-columns: 1fr;
     gap: 14px;
-    padding: 22px 20px 16px;
+    padding: 22px 20px 60px;
   }
 
   .tali-switch-icon {
@@ -2680,8 +2725,9 @@ p {
     justify-content: center;
   }
 
-  .tali-switch-logo-wrap span, .tali-switch-logo-wrap div {
-    text-align: left;
+  .tali-switch-logo-wrap span,
+  .tali-switch-logo-wrap div {
+    text-align: center !important;
   }
 
   .tali-switch-logo {
