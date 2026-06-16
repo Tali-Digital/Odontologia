@@ -2654,6 +2654,10 @@ p {
     padding: 22px 20px 16px;
   }
 
+  .tali-switch-icon {
+    margin: 0 auto;
+  }
+
   .tali-switch-content {
     text-align: center;
   }
@@ -2672,19 +2676,31 @@ p {
 
   .tali-switch-logo-wrap {
     flex-direction: row;
-    gap: 14px;
-    text-align: left;
+    gap: 20px;
     justify-content: center;
+  }
+
+  .tali-switch-logo-wrap span, .tali-switch-logo-wrap div {
+    text-align: left;
   }
 
   .tali-switch-logo {
     font-size: 28px;
+    margin-bottom: 0;
   }
 
-  .tali-switch-card,
-  .tali-switch-card-inner,
+  .tali-switch-card {
+    min-height: 0;
+  }
+
+  .tali-switch-card-inner {
+    display: grid;
+  }
+
   .tali-switch-face {
-    min-height: 380px;
+    position: relative;
+    grid-area: 1 / 1;
+    min-height: 0;
   }
 
   .tali-switch-face-solution {
