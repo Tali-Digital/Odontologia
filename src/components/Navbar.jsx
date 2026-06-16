@@ -26,22 +26,22 @@ function Navbar() {
       borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid transparent',
       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
     }}>
-      <div className="container" style={{
+      <div className={`container tali-navbar-inner ${scrolled ? 'scrolled' : ''}`} style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: scrolled ? '0.8rem 6%' : '1.8rem 8%',
         transition: 'padding 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
       }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center' }}>
-          <img 
-            src="/logo-branca.png" 
-            alt="Talí Odontologia Logo" 
-            style={{ 
-              height: scrolled ? '40px' : '50px', 
+          <img
+            src="/logo-branca.png"
+            alt="Talí Odontologia Logo"
+            className="tali-navbar-logo"
+            style={{
+              height: scrolled ? '40px' : '50px',
               width: 'auto',
               transition: 'height 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-            }} 
+            }}
           />
         </Link>
         <div className="nav-links desktop-only" style={{ display: 'flex', gap: '2.5rem', alignItems: 'center' }}>
@@ -51,13 +51,13 @@ function Navbar() {
           <a href="/#equipe" style={{ fontWeight: '600' }}>Equipe</a>
         </div>
         <a href="https://wa.me/5500000000000" target="_blank" rel="noreferrer" className="hero-outline-btn desktop-only" style={{
-           padding: scrolled ? '0.6rem 1.8rem' : '0.8rem 2rem',
-           fontSize: scrolled ? '0.95rem' : '1rem',
-           transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
+          padding: scrolled ? '0.6rem 1.8rem' : '0.8rem 2rem',
+          fontSize: scrolled ? '0.95rem' : '1rem',
+          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
         }}>Falar com Consultor</a>
-        
+
         {/* Mobile Menu Toggle */}
-        <button 
+        <button
           className="mobile-menu-toggle"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           style={{ background: 'transparent', border: 'none', color: 'white', fontSize: '1.8rem', display: 'none', cursor: 'pointer' }}
@@ -85,12 +85,12 @@ function Navbar() {
           <Link to="/serviços" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', fontWeight: '600', fontSize: '1.1rem' }}>Serviços</Link>
           <a href="/#resultados" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', fontWeight: '600', fontSize: '1.1rem' }}>Resultados</a>
           <a href="/#equipe" onClick={() => setMobileMenuOpen(false)} style={{ padding: '0.5rem 0', fontWeight: '600', fontSize: '1.1rem' }}>Equipe</a>
-          <a href="https://wa.me/5500000000000" target="_blank" rel="noreferrer" className="tali-cta-button" style={{ 
-            marginTop: '1rem', 
-            padding: '12px 24px', 
-            fontSize: '15px', 
-            width: '100%', 
-            textAlign: 'center' 
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noreferrer" className="tali-cta-button" style={{
+            marginTop: '1rem',
+            padding: '12px 24px',
+            fontSize: '15px',
+            width: '100%',
+            textAlign: 'center'
           }}>
             Falar com Consultor
           </a>

@@ -178,6 +178,30 @@ p {
   color: var(--secondary);
 }
 
+/* Navbar Paddings */
+.tali-navbar-inner {
+  padding: 1.8rem 0; /* Padding horizontal zero pois o .container já tem 2rem */
+}
+.tali-navbar-inner.scrolled {
+  padding: 0.8rem 0;
+}
+
+.tali-navbar-logo {
+  margin-left: 35px;
+}
+
+@media (max-width: 768px) {
+  .tali-navbar-inner {
+    padding: 1.8rem 6%; /* Força para o centro no mobile */
+  }
+  .tali-navbar-inner.scrolled {
+    padding: 0.8rem 6%;
+  }
+  .tali-navbar-logo {
+    margin-left: 0;
+  }
+}
+
 /* Animations */
 @keyframes fadeUp {
   0% {
