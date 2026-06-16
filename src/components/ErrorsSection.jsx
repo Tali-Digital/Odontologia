@@ -90,7 +90,7 @@ const SwitchCard = ({ error, index }) => {
             <div className="tali-switch-logo-wrap">
               <div className="tali-switch-logo">TALÍ</div>
               <span className="tali-switch-pulse-text">ATIVAR<br />SOLUÇÃO</span>
-              <span className="tali-switch-hint">Para ver a solução<br />clique aqui</span>
+              <span className="tali-switch-hint">Para ver<br />a solução<br />clique aqui</span>
             </div>
           </button>
         </div>

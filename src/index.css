@@ -2654,6 +2654,15 @@ p {
     padding: 22px 20px 16px;
   }
 
+  .tali-switch-content {
+    text-align: center;
+  }
+
+  .tali-switch-label-error {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
   .tali-switch-activator {
     width: 100%;
     min-height: 96px;
@@ -2664,6 +2673,8 @@ p {
   .tali-switch-logo-wrap {
     flex-direction: row;
     gap: 14px;
+    text-align: left;
+    justify-content: center;
   }
 
   .tali-switch-logo {
@@ -2692,11 +2703,11 @@ p {
   }
 
   .tali-switch-content h3 {
-    font-size: 21px;
+    font-size: 26px;
   }
 
   .tali-switch-content p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .tali-errors-switch-cta {
