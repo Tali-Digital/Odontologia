@@ -30,7 +30,7 @@ function Navbar() {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: scrolled ? '0.8rem 2rem' : '1.8rem 2rem',
+        padding: scrolled ? '0.8rem 6%' : '1.8rem 8%',
         transition: 'padding 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
       }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center' }}>

@@ -9,6 +9,7 @@ function Home() {
   const [dragMoved, setDragMoved] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const scrollAcc = useRef(0);
 
   useEffect(() => {
     let animationId;
@@ -17,8 +18,13 @@ function Home() {
         const { scrollLeft, scrollWidth } = carouselRef.current;
         if (scrollLeft >= scrollWidth / 2) {
            carouselRef.current.scrollLeft = 0;
+           scrollAcc.current = 0;
         } else {
-           carouselRef.current.scrollLeft += 0.5; // Velocidade do scroll
+           scrollAcc.current += 1.5; // Acumula o valor fracionado (Velocidade 3x maior)
+           if (scrollAcc.current >= 1) {
+             carouselRef.current.scrollLeft += Math.floor(scrollAcc.current);
+             scrollAcc.current -= Math.floor(scrollAcc.current);
+           }
         }
       }
       animationId = requestAnimationFrame(scroll);
@@ -125,10 +131,9 @@ function Home() {
           </div>
 
           {/* Floating Card */}
-          <div className="card" style={{
+          <div className="card tali-roi-card" style={{
             position: 'absolute',
-            bottom: '80px',
-            right: '-10px',
+            bottom: '10px',
             padding: '1.5rem',
             zIndex: 3,
           }}>
@@ -147,7 +152,7 @@ function Home() {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '2rem',
-            marginTop: '3rem'
+            marginTop: '1rem'
           }}>
             <div className="card fade-up delay-1">
               <div className="icon-bubble" style={{ marginBottom: '1.5rem' }}>👨‍👩‍👧‍👦</div>
@@ -274,8 +279,8 @@ function Home() {
       {/* 7 Erros Section */}
       <section id="erros" className="grid-bg">
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '5rem' }}>
-            <h2 className="fade-up">Os 7 Erros que Custam Caro à sua Clínica</h2>
+          <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+            <h2 className="fade-up" style={{ marginBottom: '0.5rem' }}>Os 7 Erros que Custam Caro à sua Clínica</h2>
             <p className="fade-up delay-1" style={{ margin: '0 auto' }}>Identifique o que está impedindo o seu crescimento hoje.</p>
           </div>
           
@@ -295,9 +300,13 @@ function Home() {
               "Contrato com agências de marketing genéricas."
             ].map((erro, index) => (
               <div key={index} className="error-card fade-up" style={{ animationDelay: `${index * 0.1}s` }}>
-                <p style={{ color: 'var(--text-main)', marginBottom: 0, fontSize: '1.1rem' }}>
-                  <strong style={{ color: 'var(--secondary)' }}>Erro {index + 1}:</strong> {erro}
-                </p>
+                <div className="tali-error-icon">✕</div>
+                <div style={{ flex: 1 }}>
+                  <strong style={{ color: '#ef4444', fontSize: '1.25rem', display: 'block', marginBottom: '0.4rem', textTransform: 'uppercase' }}>Erro {index + 1}:</strong>
+                  <p style={{ color: 'var(--text-main)', marginBottom: 0, fontSize: '1.1rem' }}>
+                    {erro}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -382,9 +391,10 @@ function Home() {
       </section>
 
       {/* Resultados Section - Carrossel */}
-      <section id="resultados" style={{ background: '#020617', padding: '100px 0', overflow: 'hidden' }}>
-        <div className="container">
-          <h2 className="fade-up" style={{ marginBottom: '4rem' }}>Resultados Reais</h2>
+      <section id="resultados" style={{ background: '#020617' }}>
+        <div className="container" style={{ textAlign: 'center', marginBottom: '3rem' }}>
+          <h2 className="fade-up" style={{ marginBottom: '1rem' }}>Resultados Reais</h2>
+          <p className="fade-up delay-1" style={{ margin: '0 auto' }}>Veja o que acontece quando uma clínica aplica o Método TALÍ na prática.</p>
         </div>
         
         {/* Container do Carrossel */}
@@ -394,10 +404,12 @@ function Home() {
           onMouseLeave={handleMouseLeave}
           onMouseUp={handleMouseUp}
           onMouseMove={handleMouseMove}
+          className="tali-carousel-container"
           style={{
-            overflow: 'hidden',
             padding: '0 0 2rem 0',
-            cursor: isDragging ? 'grabbing' : 'grab'
+            cursor: isDragging ? 'grabbing' : 'grab',
+            userSelect: 'none',
+            WebkitUserSelect: 'none'
           }}
         >
           <div className="tali-carousel-track">
@@ -415,6 +427,7 @@ function Home() {
                   src={`/depoimentos/Resultado (${item}).webp`} 
                   alt={`Resultado ${item}`} 
                   loading="lazy"
+                  draggable="false"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                 />
               </div>
