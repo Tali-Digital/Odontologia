@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import ErrorsSection from '../components/ErrorsSection';
 
 function Home() {
   const [zoomIndex, setZoomIndex] = useState(null);
@@ -10,6 +11,25 @@ function Home() {
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
   const scrollAcc = useRef(0);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    });
+
+    const elements = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .zoom-in, .just-fade');
+    elements.forEach(el => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let animationId;
@@ -89,7 +109,7 @@ function Home() {
           position: 'relative',
           zIndex: 2
         }}>
-          <div className="fade-up" style={{ flex: '1 1 45%' }}>
+          <div className="fade-left" style={{ flex: '1 1 45%' }}>
           <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)' }}>Aumente o <span className="text-gradient">Faturamento</span> da sua Clínica Odontológica</h1>
           <p style={{ marginBottom: '2.5rem', fontSize: '1.25rem' }}>
             Nossa missão é garantir que sua clínica não dependa mais apenas de indicações e se mantenha 100% atualizada diante das mudanças do mercado.
@@ -103,7 +123,7 @@ function Home() {
             <a href="#erros" className="hero-outline-btn" style={{ padding: '12px 24px', fontSize: '15px' }}>Ver os 7 Erros Comuns</a>
           </div>
         </div>
-          <div className="fade-up delay-1" style={{ flex: '1 1 55%', position: 'relative', display: 'flex', justifyContent: 'center' }}>
+          <div className="zoom-in delay-2" style={{ flex: '1 1 55%', position: 'relative', display: 'flex', justifyContent: 'center' }}>
           
           <div style={{ position: 'relative', width: '100%', maxWidth: '750px' }}> {/* Aumenta a imagem (era 600px) */}
             
@@ -147,7 +167,7 @@ function Home() {
       {/* Purpose Section */}
       <section style={{ background: 'rgba(255,255,255,0.01)' }}>
         <div className="container">
-          <h2 className="fade-up">O que mais faturamento traz?</h2>
+          <h2 className="just-fade">O que mais faturamento traz?</h2>
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
@@ -276,59 +296,8 @@ function Home() {
         </div>
       </section>
 
-      {/* 7 Erros Section */}
-      <section id="erros" className="grid-bg">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
-            <h2 className="fade-up" style={{ marginBottom: '0.5rem' }}>Os 7 Erros que Custam Caro à sua Clínica</h2>
-            <p className="fade-up delay-1" style={{ margin: '0 auto' }}>Identifique o que está impedindo o seu crescimento hoje.</p>
-          </div>
-          
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '1.5rem',
-            marginBottom: '4rem'
-          }}>
-            {[
-              "Não ter um foco nem um diferencial no mercado.",
-              "Dependência exclusiva de indicações.",
-              "Equipe de recepção sem treinamento em vendas.",
-              "Abandono da base de pacientes.",
-              "Falta de um Posicionamento Digital Profissional.",
-              "Anúncios inconstantes e 'leads frios'.",
-              "Contrato com agências de marketing genéricas."
-            ].map((erro, index) => (
-              <div key={index} className="error-card fade-up" style={{ animationDelay: `${index * 0.1}s` }}>
-                <div className="tali-error-icon">✕</div>
-                <div style={{ flex: 1 }}>
-                  <strong style={{ color: '#ef4444', fontSize: '1.25rem', display: 'block', marginBottom: '0.4rem', textTransform: 'uppercase' }}>Erro {index + 1}:</strong>
-                  <p style={{ color: 'var(--text-main)', marginBottom: 0, fontSize: '1.1rem' }}>
-                    {erro}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="fade-up delay-2" style={{ display: 'flex', justifyContent: 'center', width: '100%', padding: '0 20px' }}>
-            <div 
-              style={{ 
-                width: '100%', 
-                maxWidth: '1080px', 
-                height: '480px',
-                backgroundImage: 'url("/os-7-erros.png")',
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-                backgroundAttachment: 'fixed',
-                borderRadius: '24px',
-                boxShadow: '0 30px 80px rgba(0, 0, 0, 0.5)',
-                border: '1px solid rgba(255, 255, 255, 0.04)'
-              }} 
-            />
-          </div>
-        </div>
-      </section>
+      {/* 8 Erros Section */}
+      <ErrorsSection />
 
       <div className="section-divider"></div>
 

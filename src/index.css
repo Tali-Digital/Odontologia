@@ -111,7 +111,8 @@ p {
 .error-card {
   background: linear-gradient(90deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-left: 4px solid #ef4444; /* Vermelho */
+  border-left: 4px solid #ef4444;
+  /* Vermelho */
   border-radius: 16px;
   padding: 2rem 1.5rem;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
@@ -180,8 +181,10 @@ p {
 
 /* Navbar Paddings */
 .tali-navbar-inner {
-  padding: 1.8rem 0; /* Padding horizontal zero pois o .container já tem 2rem */
+  padding: 1.8rem 0;
+  /* Padding horizontal zero pois o .container já tem 2rem */
 }
+
 .tali-navbar-inner.scrolled {
   padding: 0.8rem 0;
 }
@@ -192,11 +195,14 @@ p {
 
 @media (max-width: 768px) {
   .tali-navbar-inner {
-    padding: 1.8rem 6%; /* Força para o centro no mobile */
+    padding: 1.8rem 6%;
+    /* Força para o centro no mobile */
   }
+
   .tali-navbar-inner.scrolled {
     padding: 0.8rem 6%;
   }
+
   .tali-navbar-logo {
     margin-left: 0;
   }
@@ -215,22 +221,53 @@ p {
   }
 }
 
-.fade-up {
+/* Classes de Revelação com Rolagem */
+.fade-up, .fade-left, .fade-right, .zoom-in, .just-fade {
   opacity: 0;
-  animation: fadeUp 0.7s ease forwards;
+  will-change: transform, opacity;
 }
 
-.delay-1 {
-  animation-delay: 0.1s;
+.fade-up.is-visible {
+  animation: fadeUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
 
-.delay-2 {
-  animation-delay: 0.2s;
+.fade-left.is-visible {
+  animation: fadeLeft 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-.delay-3 {
-  animation-delay: 0.3s;
+.fade-right.is-visible {
+  animation: fadeRight 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
 }
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.zoom-in.is-visible {
+  animation: zoomInReveal 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+@keyframes zoomInReveal {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.just-fade.is-visible {
+  animation: justFade 1s ease forwards;
+}
+@keyframes justFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Delays das animações */
+.delay-1 { animation-delay: 0.15s !important; }
+.delay-2 { animation-delay: 0.3s !important; }
+.delay-3 { animation-delay: 0.45s !important; }
+.delay-4 { animation-delay: 0.6s !important; }
 
 /* Grid Background */
 .grid-bg {
@@ -1597,18 +1634,23 @@ p {
   gap: 1.5rem;
   width: max-content;
   will-change: transform;
-  padding: 0 1.5rem; /* Margens laterais na track evitam que os cards fiquem na beirada no scroll */
+  padding: 0 1.5rem;
+  /* Margens laterais na track evitam que os cards fiquem na beirada no scroll */
 }
 
 .tali-carousel-container {
   overflow-x: auto;
   overflow-y: hidden;
   width: 100%;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
 }
+
 .tali-carousel-container::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
+  display: none;
+  /* Chrome/Safari */
 }
 
 .tali-method-section {
@@ -1627,8 +1669,8 @@ p {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
   background-size: 46px 46px;
   pointer-events: none;
 }
@@ -1676,7 +1718,7 @@ p {
 
 .tali-method-header p {
   margin: 0 auto;
-  color: rgba(255,255,255,0.62);
+  color: rgba(255, 255, 255, 0.62);
   font-size: 17px;
   line-height: 1.6;
 }
@@ -1701,7 +1743,7 @@ p {
   width: 72%;
   height: 1px;
   transform: translate(-50%, -50%);
-  background: linear-gradient(90deg, transparent, rgba(0,213,255,0.38), rgba(112,99,255,0.38), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 213, 255, 0.38), rgba(112, 99, 255, 0.38), transparent);
   pointer-events: none;
   z-index: 0;
 }
@@ -1710,7 +1752,7 @@ p {
   width: 1px;
   height: 76%;
   top: 50%;
-  background: linear-gradient(180deg, transparent, rgba(0,213,255,0.32), rgba(112,99,255,0.32), transparent);
+  background: linear-gradient(180deg, transparent, rgba(0, 213, 255, 0.32), rgba(112, 99, 255, 0.32), transparent);
 }
 
 .tali-method-center {
@@ -1734,7 +1776,7 @@ p {
   box-shadow:
     0 0 0 1px rgba(112, 99, 255, 0.18),
     0 0 60px rgba(0, 213, 255, 0.12),
-    0 26px 80px rgba(0,0,0,0.32);
+    0 26px 80px rgba(0, 0, 0, 0.32);
 }
 
 .tali-method-center-label {
@@ -1763,25 +1805,29 @@ p {
 
 .tali-method-center p {
   margin: 0;
-  color: rgba(255,255,255,0.62);
+  color: rgba(255, 255, 255, 0.62);
   font-size: 14px;
   line-height: 1.6;
 }
 
 @keyframes cycleGlowBlue {
   0% {
-    border-color: rgba(255,255,255,0.075);
-    box-shadow: 0 22px 60px rgba(0,0,0,0.22);
+    border-color: rgba(255, 255, 255, 0.075);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
     transform: translateY(0);
   }
-  1%, 20% {
+
+  1%,
+  20% {
     border-color: rgba(0, 213, 255, 0.85);
     box-shadow: 0 30px 80px rgba(0, 213, 255, 0.35);
     transform: translateY(-8px);
   }
-  21%, 100% {
-    border-color: rgba(255,255,255,0.075);
-    box-shadow: 0 22px 60px rgba(0,0,0,0.22);
+
+  21%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.075);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
     transform: translateY(0);
   }
 }
@@ -1789,17 +1835,21 @@ p {
 @keyframes cycleGlowPurple {
   0% {
     border-color: rgba(112, 99, 255, 0.28);
-    box-shadow: 0 22px 60px rgba(0,0,0,0.22);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
     transform: translateY(0);
   }
-  1%, 20% {
+
+  1%,
+  20% {
     border-color: rgba(112, 99, 255, 0.9);
     box-shadow: 0 30px 80px rgba(112, 99, 255, 0.45);
     transform: translateY(-8px);
   }
-  21%, 100% {
+
+  21%,
+  100% {
     border-color: rgba(112, 99, 255, 0.28);
-    box-shadow: 0 22px 60px rgba(0,0,0,0.22);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
     transform: translateY(0);
   }
 }
@@ -1818,8 +1868,8 @@ p {
   background:
     radial-gradient(circle at 85% 20%, rgba(0, 213, 255, 0.06), transparent 30%),
     linear-gradient(180deg, rgba(24, 35, 58, 0.94), rgba(18, 28, 48, 0.94));
-  border: 1px solid rgba(255,255,255,0.075);
-  box-shadow: 0 22px 60px rgba(0,0,0,0.22);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.22);
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
@@ -1852,16 +1902,39 @@ p {
 
 .tali-method-step p {
   margin: 0;
-  color: rgba(255,255,255,0.78);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 15px;
   line-height: 1.55;
   font-weight: 600;
 }
 
-.step-1 { grid-column: 1; grid-row: 1; justify-self: end; animation: fadeUp 0.7s ease forwards 0.1s, cycleGlowBlue 12s infinite 0s !important; }
-.step-2 { grid-column: 3; grid-row: 1; justify-self: start; animation: fadeUp 0.7s ease forwards 0.3s, cycleGlowBlue 12s infinite 2.4s !important; }
-.step-3 { grid-column: 1; grid-row: 2; justify-self: end; animation: fadeUp 0.7s ease forwards 0.5s, cycleGlowBlue 12s infinite 4.8s !important; }
-.step-4 { grid-column: 3; grid-row: 2; justify-self: start; animation: fadeUp 0.7s ease forwards 0.7s, cycleGlowBlue 12s infinite 7.2s !important; }
+.step-1 {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  animation: fadeUp 0.7s ease forwards 0.1s, cycleGlowBlue 12s infinite 0s !important;
+}
+
+.step-2 {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  animation: fadeUp 0.7s ease forwards 0.3s, cycleGlowBlue 12s infinite 2.4s !important;
+}
+
+.step-3 {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  animation: fadeUp 0.7s ease forwards 0.5s, cycleGlowBlue 12s infinite 4.8s !important;
+}
+
+.step-4 {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: start;
+  animation: fadeUp 0.7s ease forwards 0.7s, cycleGlowBlue 12s infinite 7.2s !important;
+}
 
 .step-5 {
   grid-column: 1 / -1;
@@ -1968,7 +2041,7 @@ p {
     flex-direction: column;
     text-align: center;
   }
-  
+
   .tali-footer-links {
     flex-direction: column;
     gap: 1rem !important;
@@ -1982,5 +2055,653 @@ p {
 @media (max-width: 640px) {
   .tali-roi-card {
     right: 15% !important;
+  }
+}
+
+/* 7 Errors Interactive Switch Section */
+.tali-errors-switch-section {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 20px;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 78, 78, 0.05), transparent 24%),
+    radial-gradient(circle at 80% 75%, rgba(0, 213, 255, 0.08), transparent 28%),
+    #0d1628;
+  font-family: "Outfit", sans-serif;
+}
+
+.tali-errors-switch-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.tali-errors-switch-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.tali-errors-switch-header {
+  max-width: 860px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.tali-errors-switch-badge {
+  display: inline-flex;
+  margin-bottom: 18px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: #b7f4ff;
+  background: rgba(0, 213, 255, 0.06);
+  border: 1px solid rgba(0, 213, 255, 0.18);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.tali-errors-switch-header h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(38px, 4.8vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  font-weight: 900;
+}
+
+.tali-errors-switch-header h2 span {
+  color: #00d5ff;
+}
+
+.tali-errors-switch-subtitle {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.tali-errors-switch-support {
+  margin: 0 auto;
+  max-width: 760px;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Ajuste Grid para 2x4 */
+.tali-errors-switch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.tali-switch-card {
+  position: relative;
+  min-height: 260px;
+}
+
+.tali-switch-card-inner {
+  position: relative;
+  height: 100%;
+  min-height: 260px;
+  border-radius: 28px;
+  overflow: hidden;
+  transition: transform 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tali-switch-card.is-active .tali-switch-card-inner {
+  box-shadow: 0 0 25px 5px rgba(0, 174, 224, 0.25);
+  transform: scale(1.02);
+}
+
+.tali-switch-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-height: 260px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tali-switch-face.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+}
+
+.tali-switch-face-error {
+  background:
+    linear-gradient(180deg, rgba(20, 31, 54, 0.96), rgba(12, 21, 38, 0.96));
+  border: 1px solid rgba(255, 92, 92, 0.45);
+  /* Borda vermelha para destacar o erro */
+  border-radius: 28px;
+  box-shadow: inset 0 0 20px rgba(255, 92, 92, 0.08);
+}
+
+.tali-switch-face-error::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 82, 82, 0.10), transparent 28%);
+  pointer-events: none;
+  border-radius: 28px;
+}
+
+.tali-switch-face-solution {
+  background: #ffffff;
+  border: 2px solid #00aee0;
+  border-radius: 28px;
+}
+
+.tali-switch-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 18px;
+  padding: 26px 24px;
+}
+
+.tali-switch-activator {
+  width: 180px;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.02));
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.tali-switch-activator::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, rgba(0, 213, 255, 0.12), transparent 55%);
+  opacity: 0.65;
+}
+
+.tali-switch-logo-wrap {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 10px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 5px;
+}
+
+.tali-switch-logo {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: em;
+  color: rgba(255, 255, 255, 0.18);
+  text-shadow: 0 0 18px rgba(0, 213, 255, 0.08);
+  margin-bottom: 12px;
+}
+
+.tali-switch-pulse-text {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 900;
+  color: #7edfff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  animation: taliPulseText 1.5s infinite ease-in-out;
+  margin-top: -20px;
+
+}
+
+@keyframes taliPulseText {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(0, 213, 255, 0.6);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+.tali-switch-hint {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: none;
+  letter-spacing: 0.01em;
+  text-align: center;
+  line-height: 1.4;
+  margin-top: -7px;
+  margin-bottom: 20px;
+}
+
+.tali-switch-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.tali-switch-icon-error {
+  color: #ff5c5c;
+  background: rgba(255, 92, 92, 0.10);
+  border: 1px solid rgba(255, 92, 92, 0.20);
+}
+
+.tali-switch-icon-solution {
+  color: #00d5ff;
+  background: rgba(0, 213, 255, 0.10);
+  border: 1px solid rgba(0, 213, 255, 0.20);
+}
+
+.tali-switch-label-error,
+.tali-switch-label-solution {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tali-switch-label-error {
+  color: #ff6b6b;
+}
+
+.tali-switch-label-solution {
+  color: #00aee0;
+}
+
+.tali-switch-label-solution-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 174, 224, 0.1);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.tali-switch-label-solution {
+  margin-bottom: 0;
+  font-size: 11px;
+}
+
+.tali-switch-label-solution-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #00aee0;
+  border: 1px solid #00aee0;
+  font-size: 10px;
+}
+
+.tali-switch-content h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.22;
+  font-weight: 850;
+}
+
+.tali-switch-face-error .tali-switch-content h3 {
+  color: #ffffff;
+}
+
+.tali-switch-face-error .tali-switch-content p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tali-switch-content p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.68;
+}
+
+.tali-switch-face-solution .tali-switch-content h3 {
+  color: #0b1f3e;
+}
+
+.tali-switch-face-solution .tali-switch-content p {
+  color: rgba(11, 31, 62, 0.72);
+}
+
+.tali-switch-face-solution {
+  flex-direction: column;
+  padding: 24px;
+}
+
+.tali-switch-solution-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tali-switch-logo-active {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  color: #0b1f3e;
+}
+
+.tali-switch-solution-body {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.tali-switch-icon-solution {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #00d5ff, #0055ff);
+  color: #ffffff;
+  font-size: 32px;
+  border: none;
+  box-shadow: 0 8px 16px rgba(0, 85, 255, 0.3);
+}
+
+.tali-switch-back {
+  margin-top: auto;
+  align-self: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #ff0000;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.tali-switch-back:hover {
+  transform: scale(1.1);
+}
+
+.tali-switch-fragments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 8;
+  background: #ffffff;
+}
+
+/* Animação de Ida: Solução (Clean Flash/Glitch) */
+.tali-switch-card.animating-to-solution .tali-switch-fragments {
+  animation: taliFlash 0.8s ease both;
+}
+
+.tali-switch-card.animating-to-solution .tali-switch-card-inner {
+  animation: taliDisrupt 0.8s ease both;
+}
+
+/* Animação de Volta: Erro (Destruction/Rust) */
+.tali-switch-card.animating-to-error .tali-switch-fragments {
+  animation: taliDestructFragments 0.8s ease both;
+}
+
+.tali-switch-card.animating-to-error .tali-switch-card-inner {
+  animation: taliDestruct 0.8s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+/* Keyframes de Ida (Clean) */
+@keyframes taliDisrupt {
+  0% {
+    filter: blur(0px) brightness(1);
+    transform: scale(1);
+  }
+
+  20% {
+    filter: blur(2px) brightness(1.2);
+    transform: scale(1.04);
+  }
+
+  50% {
+    filter: blur(4px) brightness(1.4);
+    transform: scale(0.96);
+  }
+
+  80% {
+    filter: blur(1px) brightness(1.1);
+    transform: scale(1.02);
+  }
+
+  100% {
+    filter: blur(0px) brightness(1);
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes taliFlash {
+  0% {
+    opacity: 0;
+    background: #ffffff;
+  }
+
+  40% {
+    opacity: 0.8;
+    background: #ffffff;
+  }
+
+  60% {
+    opacity: 0.8;
+    background: #ffffff;
+  }
+
+  100% {
+    opacity: 0;
+    background: #ffffff;
+  }
+}
+
+/* Keyframes de Volta (Destruction/Rust) */
+@keyframes taliDestruct {
+  0% {
+    filter: contrast(1) sepia(0);
+    transform: translateX(0) scale(1);
+  }
+
+  10% {
+    filter: contrast(1.5) sepia(1) hue-rotate(-30deg);
+    transform: translateX(-6px) scale(0.98) rotate(-1deg);
+  }
+
+  20% {
+    transform: translateX(6px) scale(1.02) rotate(1deg);
+  }
+
+  30% {
+    filter: contrast(2) sepia(1) hue-rotate(-50deg) saturate(3);
+    transform: translateX(-6px) scale(0.96) skewX(3deg);
+  }
+
+  40% {
+    transform: translateX(6px) scale(1.04) skewX(-3deg);
+  }
+
+  50% {
+    filter: contrast(1.5) sepia(1) hue-rotate(-30deg);
+    transform: translateX(-3px) scale(0.99) rotate(-1deg);
+  }
+
+  100% {
+    filter: contrast(1) sepia(0);
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes taliDestructFragments {
+  0% {
+    opacity: 0;
+    background-color: transparent;
+  }
+
+  20% {
+    opacity: 0.85;
+    background-color: rgba(200, 40, 10, 0.3);
+  }
+
+  40% {
+    opacity: 1;
+    background-color: rgba(150, 20, 0, 0.6);
+    mix-blend-mode: multiply;
+  }
+
+  60% {
+    opacity: 0.85;
+    background-color: rgba(200, 40, 10, 0.3);
+  }
+
+  100% {
+    opacity: 0;
+    background-color: transparent;
+  }
+}
+
+.tali-errors-switch-cta {
+  max-width: 920px;
+  margin: 44px auto 0;
+  padding: 30px 28px;
+  text-align: center;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 213, 255, 0.10), transparent 34%),
+    linear-gradient(180deg, rgba(18, 30, 54, 0.96), rgba(10, 20, 38, 0.98));
+  border: 1px solid rgba(0, 213, 255, 0.18);
+}
+
+.tali-errors-switch-cta p {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.tali-errors-switch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #7063ff, #00d5ff);
+  box-shadow: 0 18px 45px rgba(0, 213, 255, 0.18);
+}
+
+.tali-errors-switch-cta span {
+  display: block;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .tali-errors-switch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .tali-errors-switch-section {
+    padding: 78px 16px;
+  }
+
+  .tali-errors-switch-header {
+    margin-bottom: 38px;
+  }
+
+  .tali-switch-face-error {
+    flex-direction: column;
+  }
+
+  .tali-switch-main {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 22px 20px 16px;
+  }
+
+  .tali-switch-activator {
+    width: 100%;
+    min-height: 96px;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .tali-switch-logo-wrap {
+    flex-direction: row;
+    gap: 14px;
+  }
+
+  .tali-switch-logo {
+    font-size: 28px;
+  }
+
+  .tali-switch-card,
+  .tali-switch-card-inner,
+  .tali-switch-face {
+    min-height: 0;
+  }
+
+  .tali-switch-face-solution {
+    padding: 20px;
+  }
+
+  .tali-switch-solution-top {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .tali-switch-solution-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tali-switch-content h3 {
+    font-size: 21px;
+  }
+
+  .tali-switch-content p {
+    font-size: 14px;
+  }
+
+  .tali-errors-switch-cta {
+    padding: 24px 20px;
+  }
+
+  .tali-errors-switch-cta p {
+    font-size: 15px;
   }
 }
