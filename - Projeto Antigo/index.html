@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALÍ | Marketing para Clínicas Odontológicas</title>
+    <meta name="description" content="Aumente o faturamento da sua clínica odontológica com o Método TALÍ. Marketing estratégico focado em resultados reais, captação e fidelização de pacientes.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Background Canvas for Particles -->
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- Floating Elements Layer -->
+    <div id="floating-layer" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;"></div>
+
+    <!-- Minimalist Navbar -->
+    <nav>
+        <div class="logo">
+            <img src="Talí Odontologia Logo Branca.png" alt="TALÍ" style="height: 50px; object-fit: contain;">
+        </div>
+        <div class="nav-links">
+            <a href="#fatores">Ecossistema</a>
+            <a href="#metodo-interativo">Método</a>
+            <a href="#autoridade">Resultados</a>
+            <a href="https://wa.me/seunumerodezap" class="btn btn-primary" style="padding: 10px 25px; font-size: 0.8rem;">Aumentar Faturamento</a>
+        </div>
+    </nav>
+
+    <!-- Futuristic Hero Section -->
+    <section class="hero reveal">
+        <div style="margin-bottom: 20px; font-family: monospace; color: var(--primary); letter-spacing: 5px; font-weight: 700; text-transform: uppercase; font-size: 0.9rem;">Empower Your Practice</div>
+        <h1 style="margin-bottom: 0;">TALÍ</h1>
+        <div style="font-size: 1.5rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 30px;">Marketing para clínicas odontológicas</div>
+        <p style="font-weight: 500; color: #fff; max-width: 900px; margin-bottom: 40px;">Nossa missão é fazer clínicas odontológicas <br><strong style="color: var(--primary); font-size: 1.2em; text-transform: uppercase;">aumentarem o faturamento</strong></p>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+            <a href="https://wa.me/seunumerodezap" class="btn btn-primary">Aumentar faturamento agora</a>
+            <a href="#galeria" style="color: #fff; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; padding: 0 20px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; height: 60px;">Quero saber mais <i data-lucide="arrow-down"></i></a>
+        </div>
+    </section>
+
+    <!-- Carousel Section (Client Images) -->
+    <section id="galeria" style="padding: 0 5% 80px 5%; overflow: hidden;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 class="reveal" style="font-size: 2.5rem; color: #fff;">Ambientes de Alta Performance</h2>
+        </div>
+        <div class="carousel-container reveal" style="position: relative; width: 100%; max-width: 1200px; margin: 0 auto; height: 500px; border-radius: 40px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.6); border: 1px solid var(--border-glass);">
+            <div class="carousel-track" style="display: flex; height: 100%; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);">
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/1043.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/2587.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/2941.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/3506021.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/406.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/533.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/65290.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/7733.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+                <div class="carousel-slide" style="min-width: 100%; height: 100%;"><img src="Carrossel/930.jpg" alt="Galeria" style="width: 100%; height: 100%; object-fit: cover;"></div>
+            </div>
+            <!-- Carousel Nav -->
+            <button class="carousel-prev" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); border: none; color: white; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;"><i data-lucide="chevron-left" style="width: 32px; height: 32px;"></i></button>
+            <button class="carousel-next" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); border: none; color: white; width: 60px; height: 60px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10;"><i data-lucide="chevron-right" style="width: 32px; height: 32px;"></i></button>
+        </div>
+    </section>
+
+    <!-- Multi-Factor Puzzle Section -->
+    <section id="fatores" style="text-align: center; overflow: hidden; padding: 100px 5% 80px 5%;">
+        <div class="reveal" style="max-width: 900px; margin: 0 auto;">
+            <img src="utilidades/Captura de tela 2026-03-27 221608.png" alt="O Quebra-cabeça do Sucesso" style="width: 100%; border-radius: 20px; box-shadow: 0 40px 80px rgba(0,0,0,0.5);">
+        </div>
+    </section>
+
+    <!-- Communication Factors Section -->
+    <section id="comunicacao" style="background: rgba(255, 255, 255, 0.01); padding: 80px 5%;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="reveal" style="font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1;">
+                E A COMUNICAÇÃO É <br>
+                <span style="color: var(--primary); font-weight: 900; text-transform: uppercase;">definitivamente</span> <br>
+                UM DESSES FATORES
+            </h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 1000px; margin: 0 auto;">
+            <div class="reveal glass-card" style="padding: 40px; text-align: center; border-bottom: 4px solid var(--primary);">
+                <i data-lucide="building-2" style="width: 54px; height: 54px; color: var(--primary); margin-bottom: 24px;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.5; color: var(--text-white); font-weight: 600;">É arriscado investir em estrutura e tecnologia e não focar em atração de pacientes.</p>
+            </div>
+            <div class="reveal glass-card" style="padding: 40px; text-align: center; border-bottom: 4px solid var(--primary-light);">
+                <i data-lucide="users-2" style="width: 54px; height: 54px; color: var(--primary-light); margin-bottom: 24px;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.5; color: var(--text-white); font-weight: 600;">A concorrência está maior e clínicas da sua região já estão investindo pesado no digital.</p>
+            </div>
+            <div class="reveal glass-card" style="padding: 40px; text-align: center; border-bottom: 4px solid var(--primary);">
+                <i data-lucide="shield-check" style="width: 54px; height: 54px; color: var(--primary); margin-bottom: 24px;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.5; color: var(--text-white); font-weight: 600;">Cada vez mais clínicas estão fazendo marketing digital com inteligência estratégica.</p>
+            </div>
+            <div class="reveal glass-card" style="padding: 40px; text-align: center; border-bottom: 4px solid var(--primary-light);">
+                <i data-lucide="wallet" style="width: 54px; height: 54px; color: var(--primary-light); margin-bottom: 24px;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.5; color: var(--text-white); font-weight: 600;">Com custos operacionais maiores, você precisa de previsibilidade e constância.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Method Section -->
+    <section id="metodo-interativo" style="text-align: center; padding: 120px 5%; position: relative;">
+        <h2 class="reveal" style="font-size: 3.5rem; margin-bottom: 60px;">O Método <span style="color: var(--primary);">TALÍ</span></h2>
+        
+        <div class="method-row reveal" style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+            <div class="method-bubble" data-pillar="1" data-title="Diagnóstico" data-icon="search" data-info="Não vendemos anúncio. Vendemos clareza, direção... Vendemos inteligência!<br><br>Fazer um raio-x geral para obter clareza total sobre:<br>• Público alvo (paciente alvo)<br>• Oportunidades<br>• Direção estratégica<br>• Metas<br>• Identidade<br>• Caminho de crescimento sustentável">
+                <div class="bubble-num">1</div>
+                <span>Diagnóstico</span>
+            </div>
+            <div class="method-bubble" data-pillar="2" data-title="Posicionamento" data-icon="star" data-info="Autoridade, percepção de valor e diferenciação real no digital.<br><br>Construir uma presença digital sólida, profissional e coerente, capaz de gerar confiança imediata e facilitar agendamentos.">
+                <div class="bubble-num">2</div>
+                <span>Posicionamento</span>
+            </div>
+            <div class="method-bubble" data-pillar="3" data-title="Relacionamento" data-icon="users" data-info="É mais fácil vender para quem já comprou de você.<br><br>Transformar pacientes inativos em oportunidades, sem aumentar o investimento em anúncios.">
+                <div class="bubble-num">3</div>
+                <span>Relacionamento</span>
+            </div>
+            <div class="method-bubble" data-pillar="4" data-title="Captação" data-icon="magnet" data-info="Um sistema para sua clínica receber novos pacientes qualificados todos os dias.<br><br>Criar um sistema contínuo de: Atração, Nutrição e Novos pacientes prontos pra agendar todos os dias.">
+                <div class="bubble-num">4</div>
+                <span>Captação</span>
+            </div>
+            <div class="method-bubble" data-pillar="5" data-title="Atendimento" data-icon="message-circle" data-info="Conversas que viram consultas, não mensagens perdidas.<br><br>Profissionalizar o atendimento digital:<br>Conversas rápidas, humanizadas e eficazes que transformam conversas em consultas.">
+                <div class="bubble-num">5</div>
+                <span>Atendimento</span>
+            </div>
+        </div>
+
+        <!-- Method Modal (Popup) -->
+        <div id="method-modal" class="modal-overlay">
+            <div class="modal-content glass-card">
+                <button class="close-modal">&times;</button>
+                <div class="modal-header">
+                    <div class="modal-bubble-num">1</div>
+                    <h3 id="modal-title">Diagnóstico</h3>
+                </div>
+                <div class="modal-body">
+                    <div id="modal-icon-container" style="margin-bottom: 20px; color: var(--primary);"></div>
+                    <p id="modal-text"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority / Portfolio Section -->
+    <section id="autoridade" style="background: rgba(255, 255, 255, 0.02); padding: 100px 5%;">
+        <div style="text-align: center; margin-bottom: 80px;">
+            <h2 class="reveal" style="font-size: 3rem;">Autoridade que Gera Confiança</h2>
+            <p class="reveal" style="color: var(--text-gray); font-size: 1.2rem;">Não somos apenas uma agência. Somos especialistas que ensinam o mercado.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto;">
+            <div class="reveal glass-card" style="padding: 0; overflow: hidden;">
+                <img src="utilidades/Captura de tela 2026-03-27 221540.png" alt="Grandes Projetos" style="width: 100%; display: block;">
+                <div style="padding: 20px;">
+                    <h4 style="color: #fff; margin-bottom: 10px;">Projetos de Alto Impacto</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Desenvolvimento de ecossistemas digitais para grandes nomes do design e arquitetura.</p>
+                </div>
+            </div>
+            <div class="reveal glass-card" style="padding: 0; overflow: hidden;">
+                <img src="utilidades/Captura de tela 2026-03-27 221514.png" alt="Projetos de Arte" style="width: 100%; display: block;">
+                <div style="padding: 20px;">
+                    <h4 style="color: #fff; margin-bottom: 10px;">Experiência de Luxo</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Sites que unem estética refinada e altíssima conversão de vendas.</p>
+                </div>
+            </div>
+            <div class="reveal glass-card" style="padding: 0; overflow: hidden;">
+                <img src="utilidades/Captura de tela 2026-03-27 221524.png" alt="YouTube Influence" style="width: 100%; display: block;">
+                <div style="padding: 20px;">
+                    <h4 style="color: #fff; margin-bottom: 10px;">Influência Digital</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Sua clínica posicionada pelos maiores especialistas em criação de sites do Brasil.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Examples Section -->
+    <section style="background: rgba(59, 130, 246, 0.03); border-radius: 60px; padding: 80px 5%;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="reveal" style="font-size: 2.5rem; margin-bottom: 20px;">O Que Faremos na Prática</h2>
+            <p class="reveal" style="color: var(--text-gray);">Execução completa para que você foque apenas no atendimento.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            <div class="reveal glass-card" style="padding: 30px;">
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Anúncios & Tráfego</h4>
+                <ul style="list-style: none; color: var(--text-gray); font-size: 0.95rem;">
+                    <li style="margin-bottom: 12px;">• Atração de novos pacientes qualificados</li>
+                    <li style="margin-bottom: 12px;">• Campanhas em datas estratégicas</li>
+                    <li style="margin-bottom: 12px;">• Estratégias de Remarketing</li>
+                    <li style="margin-bottom: 12px;">• Campanhas de Indicação</li>
+                </ul>
+            </div>
+            <div class="reveal glass-card" style="padding: 30px;">
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Conteúdo & Criativos</h4>
+                <ul style="list-style: none; color: var(--text-gray); font-size: 0.95rem;">
+                    <li style="margin-bottom: 12px;">• Roteirização de vídeos estratégicos</li>
+                    <li style="margin-bottom: 12px;">• Edição profissional dos criativos</li>
+                    <li style="margin-bottom: 12px;">• Padronização da mensagem visual</li>
+                    <li style="margin-bottom: 12px;">• Vitrine digital (IG, Google, WA)</li>
+                </ul>
+            </div>
+            <div class="reveal glass-card" style="padding: 30px;">
+                <h4 style="margin-bottom: 20px; color: var(--primary);">Jornada & Fidelização</h4>
+                <ul style="list-style: none; color: var(--text-gray); font-size: 0.95rem;">
+                    <li style="margin-bottom: 12px;">• Padronização da Jornada do Paciente</li>
+                    <li style="margin-bottom: 12px;">• Fluxos de retorno automáticos</li>
+                    <li style="margin-bottom: 12px;">• Gestão de conversão no atendimento</li>
+                    <li style="margin-bottom: 12px;">• Relatórios de performance mensais</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section id="investimento">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="reveal" style="font-size: 2.5rem; margin-bottom: 20px;">Investimento Estratégico</h2>
+            <p class="reveal" style="color: var(--text-gray);">Quanto custaria contratar tudo isso separadamente?</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center;">
+            <div class="reveal glass-card" style="font-size: 0.9rem;">
+                <h4 style="margin-bottom: 20px; color: #ef4444;">Contratação Separada (Média)</h4>
+                <ul style="list-style: none; color: var(--text-gray);">
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Diagnóstico de Marketing</span> <span>R$ 5.000</span></li>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Posicionamento Digital</span> <span>R$ 2.500</span></li>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Gestão de Tráfego</span> <span>R$ 3.000</span></li>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Roteirização de Anúncios</span> <span>R$ 2.000</span></li>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 10px;"><span>Treinamento de Equipe</span> <span>R$ 3.000</span></li>
+                    <li style="display: flex; justify-content: space-between; margin-bottom: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px;"><strong>Total Estimado</strong> <strong style="color: #ef4444;">R$ 15.500+</strong></li>
+                </ul>
+            </div>
+
+            <div class="reveal glass-card" style="border: 2px solid var(--primary); background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(10, 15, 28, 0.9) 100%); text-align: center; padding: 60px 40px;">
+                <span style="background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Método TALÍ Aplicado</span>
+                <div style="margin: 30px 0;">
+                    <span style="font-size: 1.5rem; vertical-align: middle;">R$</span>
+                    <span style="font-size: 4rem; font-weight: 900; color: white;">3.490</span>
+                    <span style="font-size: 1.5rem; color: var(--text-gray);">/mês</span>
+                </div>
+                <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 30px;">Um ecossistema completo de crescimento por uma fração do custo de uma equipe interna ou agências descentralizadas.</p>
+                <a href="#contato" class="btn btn-primary" style="width: 100%;">Garantir Minha Vaga</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="equipe">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 class="reveal" style="font-size: 3rem;">Estrategistas Especializados</h2>
+            <p class="reveal" style="color: var(--text-gray); font-size: 1.2rem;">Conheça quem estará à frente do seu crescimento.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 60px;">
+            <div class="reveal" style="width: 100%; max-width: 900px; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                <img src="utilidades/Captura de tela 2026-03-27 221249.png" alt="Equipe TALI" style="width: 100%; display: block;">
+            </div>
+            
+            <div class="team-container" style="width: 100%;">
+                <!-- Helenilton -->
+                <div class="glass-card reveal" style="padding: 40px;">
+                    <h4 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 10px;">Helenilton Alves</h4>
+                    <p style="font-weight: 700; color: #fff; margin-bottom: 15px;">Designer Visual e Audiovisual</p>
+                    <p style="color: var(--text-gray); line-height: 1.6;">Com mais de 15 anos de mercado, traz uma forte atuação em marketing digital e webdesign, garantindo que sua clínica tenha uma estética premium e de alta conversão.</p>
+                </div>
+
+                <!-- Diogo -->
+                <div class="glass-card reveal" style="padding: 40px;">
+                    <h4 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 10px;">Diogo Torres</h4>
+                    <p style="font-weight: 700; color: #fff; margin-bottom: 15px;">Estrategista Digital</p>
+                    <p style="color: var(--text-gray); line-height: 1.6;">Professor no maior canal de criação de sites do Brasil, Diogo traz uma visão prática de posicionamento e crescimento digital acelerado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contato" style="text-align: center;">
+        <div class="glass-card reveal" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(10, 15, 28, 0.8) 100%);">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Pronto para o Próximo Nível?</h2>
+            <p style="color: var(--text-gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Agende agora uma consultoria estratégica e descubra como o Método TALÍ pode transformar o faturamento da sua clínica.</p>
+            <a href="https://wa.me/seunumerodezap" target="_blank" class="btn btn-primary" style="padding: 20px 60px; font-size: 1.2rem;">Quero Aumentar meu Faturamento</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 40px 5%; border-top: 1px solid rgba(255, 255, 255, 0.05); text-align: center; color: var(--text-gray); font-size: 0.875rem;">
+        <p>&copy; 2024 TALÍ - Marketing para Clínicas Odontológicas. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>

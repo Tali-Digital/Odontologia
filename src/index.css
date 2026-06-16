@@ -1,0 +1,1494 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --secondary: #06b6d4;
+  --bg-dark: #0f172a;
+  --bg-card: rgba(30, 41, 59, 0.7);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --font-family: 'Outfit', sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-family);
+  transition: var(--transition);
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 100px 0;
+  position: relative;
+}
+
+/* Typography */
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(to right, #fff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+p {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--secondary), #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Base Cards (Premium) */
+.card,
+.metodo-card,
+.resultado-card {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 24px;
+  padding: 2.5rem;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.card:hover,
+.metodo-card:hover,
+.resultado-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 15px 40px rgba(6, 182, 212, 0.15);
+}
+
+/* Erros Card */
+.error-card {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #FFDD00;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.error-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 221, 0, 0.05), transparent);
+  z-index: 0;
+}
+
+.error-card>* {
+  position: relative;
+  z-index: 1;
+}
+
+.error-card:hover {
+  border-left-color: var(--secondary);
+  transform: translateY(-3px);
+}
+
+.error-card:hover::before {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.08), transparent);
+}
+
+/* Icon Bubble */
+.icon-bubble {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: rgba(6, 182, 212, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  box-shadow: inset 0 0 15px rgba(6, 182, 212, 0.2);
+  color: var(--secondary);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.delay-3 {
+  animation-delay: 0.3s;
+}
+
+/* Grid Background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+/* Radial Glows */
+.radial-glow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.05) 0%, rgba(99, 102, 241, 0.03) 30%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Tali CTA Section - Novo Design */
+.tali-cta-section {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 20px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 50% 0%, rgba(0, 213, 255, 0.08), transparent 38%),
+    #0d1628;
+  background-size: 48px 48px, 48px 48px, auto, auto;
+}
+
+.tali-cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 35%, rgba(112, 99, 255, 0.12), transparent 24%),
+    radial-gradient(circle at 84% 70%, rgba(0, 213, 255, 0.10), transparent 26%);
+  pointer-events: none;
+}
+
+.tali-cta-bg-glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.tali-cta-bg-glow-left {
+  left: 5%;
+  top: 20%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.5), transparent 68%);
+}
+
+.tali-cta-bg-glow-right {
+  right: 6%;
+  bottom: 10%;
+  background: radial-gradient(circle, rgba(0, 213, 255, 0.45), transparent 68%);
+}
+
+.tali-cta-card {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 60px 42px 54px;
+  border-radius: 34px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(0, 213, 255, 0.12), transparent 32%),
+    radial-gradient(circle at 15% 85%, rgba(112, 99, 255, 0.16), transparent 36%),
+    linear-gradient(135deg, rgba(18, 28, 52, 0.98), rgba(8, 19, 36, 0.98));
+  border: 1px solid rgba(0, 213, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(112, 99, 255, 0.18),
+    0 0 45px rgba(0, 213, 255, 0.12),
+    0 30px 90px rgba(0, 0, 0, 0.45);
+}
+
+.tali-cta-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg,
+      rgba(112, 99, 255, 0.7),
+      rgba(0, 213, 255, 0.9),
+      rgba(112, 99, 255, 0.45));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.tali-cta-card::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 70px;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d5ff, transparent);
+  box-shadow: 0 0 22px rgba(0, 213, 255, 0.95);
+  opacity: 0.9;
+}
+
+.tali-cta-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 34px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  color: #b7c4ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(112, 99, 255, 0.08);
+  border: 1px solid rgba(112, 99, 255, 0.35);
+  box-shadow:
+    inset 0 0 20px rgba(112, 99, 255, 0.08),
+    0 0 22px rgba(0, 213, 255, 0.04);
+}
+
+.tali-cta-badge span {
+  color: #7ddfff;
+  text-shadow: 0 0 14px rgba(0, 213, 255, 0.8);
+}
+
+.tali-cta-title {
+  max-width: 820px;
+  margin: 0 auto 24px;
+  color: #ffffff;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 900;
+}
+
+.tali-cta-title span {
+  display: inline-block;
+  background: linear-gradient(90deg, #7063ff, #00d5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 16px rgba(0, 213, 255, 0.2));
+}
+
+.tali-cta-description {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.tali-cta-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 28px auto 28px;
+}
+
+.tali-cta-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 160px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 20px rgba(0, 213, 255, 0.03);
+  transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.tali-cta-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 213, 255, 0.32);
+  color: #ffffff;
+}
+
+.tali-cta-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-width: min(560px, 100%);
+  padding: 22px 34px;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 900;
+  background: linear-gradient(90deg, #7b2cff 0%, #5865ff 45%, #00d5ff 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset,
+    0 18px 48px rgba(0, 213, 255, 0.22),
+    0 18px 55px rgba(112, 99, 255, 0.28);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tali-cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 42%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent);
+  transform: skewX(-20deg);
+  transition: left 0.75s ease;
+}
+
+.tali-cta-button::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.14),
+      transparent 52%);
+  pointer-events: none;
+}
+
+.tali-cta-button:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+    0 24px 64px rgba(0, 213, 255, 0.3),
+    0 24px 70px rgba(112, 99, 255, 0.32);
+}
+
+.tali-cta-button:hover::before {
+  left: 130%;
+}
+
+.tali-cta-button-icon,
+.tali-cta-button-text,
+.tali-cta-button-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.tali-cta-button-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.08);
+}
+
+.tali-cta-button-arrow {
+  margin-left: auto;
+  font-size: 34px;
+  line-height: 1;
+  opacity: 0.95;
+}
+
+.tali-cta-small {
+  margin: 22px auto 0;
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 0;
+  }
+
+  .tali-cta-section {
+    padding: 64px 16px;
+    background-size: 38px 38px, 38px 38px, auto, auto;
+  }
+
+  .tali-cta-card {
+    padding: 42px 22px 38px;
+    border-radius: 26px;
+  }
+
+  .tali-cta-card::after {
+    right: 38px;
+    width: 90px;
+  }
+
+  .tali-cta-badge {
+    font-size: 10px;
+    line-height: 1.4;
+    padding: 9px 14px;
+    margin-bottom: 26px;
+    letter-spacing: 0.05em;
+  }
+
+  .tali-cta-title {
+    font-size: clamp(32px, 10vw, 46px);
+    letter-spacing: -0.04em;
+  }
+
+  .tali-cta-description {
+    font-size: 15px;
+  }
+
+  .tali-cta-chip {
+    min-width: auto;
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .tali-cta-button {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 20px;
+    gap: 12px;
+    font-size: 16px;
+  }
+
+  .tali-cta-button-arrow {
+    font-size: 28px;
+  }
+
+  .tali-cta-button-icon {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .tali-cta-small {
+    font-size: 13px;
+  }
+}
+
+/* Nova Seção: Diferenciação e Posicionamento */
+.tali-diff-section {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 102, 255, 0.08), transparent 28%),
+    radial-gradient(circle at 85% 70%, rgba(0, 213, 255, 0.10), transparent 30%),
+    linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+}
+
+.tali-diff-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(13, 22, 40, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 22, 40, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.tali-diff-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.tali-diff-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tali-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 22px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #165cff;
+  background: rgba(22, 92, 255, 0.07);
+  border: 1px solid rgba(22, 92, 255, 0.18);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+  width: fit-content;
+}
+
+.tali-diff-title {
+  max-width: 100%;
+  margin: 0 0 22px;
+  color: #101a33;
+  font-size: clamp(42px, 4.6vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  font-weight: 950;
+}
+
+.tali-diff-title span {
+  display: inline-block;
+  background: linear-gradient(90deg, #165cff 0%, #00bfe8 55%, #6c63ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+}
+
+.tali-diff-description {
+  max-width: 860px;
+  margin: 0 auto 16px;
+  color: rgba(16, 26, 51, 0.82);
+  font-size: clamp(17px, 1.7vw, 21px);
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.tali-diff-support {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 0 28px;
+  color: rgba(16, 26, 51, 0.7);
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+
+.tali-diff-grid {
+  max-width: 590px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.tali-diff-card {
+  position: relative;
+  padding: 20px;
+  min-height: 150px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 26, 51, 0.08);
+  box-shadow: 0 18px 45px rgba(16, 26, 51, 0.07);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.tali-diff-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 191, 232, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 102, 255, 0.11);
+}
+
+.tali-diff-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  color: #165cff;
+  font-weight: 900;
+  background: linear-gradient(135deg, rgba(22, 92, 255, 0.10), rgba(0, 213, 255, 0.12));
+  box-shadow: inset 0 0 18px rgba(0, 213, 255, 0.10);
+}
+
+.tali-diff-card h3 {
+  margin: 0 0 8px;
+  color: #101a33;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.tali-diff-card p {
+  margin: 0;
+  color: rgba(16, 26, 51, 0.62);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tali-diff-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 26px;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #165cff, #00bfe8);
+  box-shadow: 0 16px 40px rgba(22, 92, 255, 0.22);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  width: fit-content;
+  min-height: 52px;
+  margin-top: 0;
+}
+
+.tali-diff-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 55px rgba(0, 191, 232, 0.28);
+}
+
+.tali-diff-visual {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin-left: auto;
+  align-self: center;
+  min-height: 520px;
+  border-radius: 38px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 191, 232, 0.14), transparent 34%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(238, 244, 255, 0.82));
+  border: 1px solid rgba(16, 26, 51, 0.07);
+  box-shadow:
+    inset 0 0 50px rgba(255, 255, 255, 0.8),
+    0 28px 90px rgba(16, 26, 51, 0.10);
+}
+
+.tali-diff-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(16, 26, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 26, 51, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 76%);
+}
+
+.tali-diff-orbit {
+  position: absolute;
+  width: 560px;
+  height: 190px;
+  left: 50%;
+  top: 52%;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 191, 232, 0.22);
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+
+.tali-diff-orbit-2 {
+  width: 480px;
+  height: 150px;
+  border-color: rgba(108, 99, 255, 0.22);
+  transform: translate(-50%, -50%) rotate(18deg);
+}
+
+.tali-diff-person {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+}
+
+.tali-diff-person-muted {
+  width: 118px;
+  height: 148px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(218, 224, 235, 0.88));
+  border: 1px solid rgba(16, 26, 51, 0.06);
+  box-shadow: 0 16px 35px rgba(16, 26, 51, 0.08);
+  opacity: 0.58;
+  filter: grayscale(1);
+}
+
+.tali-diff-person-muted::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(16, 26, 51, 0.12);
+}
+
+.tali-diff-person-muted::after {
+  content: "";
+  position: absolute;
+  bottom: 28px;
+  width: 66px;
+  height: 42px;
+  border-radius: 22px 22px 10px 10px;
+  background: rgba(16, 26, 51, 0.10);
+}
+
+.person-1 {
+  left: 8%;
+  top: 10%;
+}
+
+.person-2 {
+  right: 12%;
+  top: 12%;
+}
+
+.person-3 {
+  left: 10%;
+  bottom: 12%;
+}
+
+.person-4 {
+  right: 8%;
+  bottom: 15%;
+}
+
+.person-5 {
+  left: 38%;
+  top: 4%;
+  transform: scale(0.9);
+}
+
+.person-6 {
+  left: 43%;
+  bottom: 5%;
+  transform: scale(0.85);
+}
+
+.tali-diff-person-featured {
+  width: 220px;
+  height: 270px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  border-radius: 28px;
+  box-shadow:
+    0 0 70px rgba(0, 191, 232, 0.38),
+    0 28px 90px rgba(22, 92, 255, 0.32);
+}
+
+.tali-diff-featured-border-anim {
+  position: absolute;
+  inset: -1px;
+  border-radius: 29px;
+  overflow: hidden;
+  z-index: 0;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tali-diff-featured-border-anim::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(from 0deg, transparent 0%, transparent 80%, rgba(0, 255, 255, 0.8) 95%, #ffffff 100%);
+  animation: spin-border 2.5s linear infinite;
+}
+
+.tali-diff-featured-border-anim::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.35), transparent 30%),
+    linear-gradient(160deg, #165cff 0%, #00bfe8 100%);
+}
+
+@keyframes spin-border {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tali-diff-featured-content {
+  position: relative;
+  z-index: 1;
+  padding: 28px;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.tali-diff-featured-glow {
+  position: absolute;
+  inset: -26px;
+  border-radius: 42px;
+  background: radial-gradient(circle, rgba(0, 213, 255, 0.34), transparent 68%);
+  z-index: -1;
+}
+
+.tali-diff-featured-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 24px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 30px;
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.12);
+}
+
+.tali-diff-person-featured strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 950;
+  letter-spacing: -0.03em;
+}
+
+.tali-diff-person-featured span {
+  display: block;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.tali-diff-floating-card {
+  position: absolute;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(22, 92, 255, 0.12);
+  box-shadow: 0 18px 38px rgba(16, 26, 51, 0.09);
+  color: #101a33;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.floating-1 {
+  left: 12%;
+  top: 43%;
+}
+
+.floating-2 {
+  right: 9%;
+  top: 42%;
+}
+
+.floating-3 {
+  left: 50%;
+  bottom: 21%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 980px) {
+  .tali-diff-container {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    text-align: center;
+  }
+
+  .tali-diff-content {
+    align-items: center;
+  }
+
+  .tali-diff-title,
+  .tali-diff-description,
+  .tali-diff-support {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tali-diff-badge,
+  .tali-diff-button {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tali-diff-button {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .tali-diff-visual {
+    margin: 0 auto;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 680px) {
+  .tali-diff-section {
+    padding: 72px 16px;
+  }
+
+  .tali-diff-title {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .tali-diff-title span {
+    white-space: normal;
+  }
+
+  .tali-diff-description {
+    font-size: 16px;
+  }
+
+  .tali-diff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tali-diff-button {
+    width: 100%;
+  }
+
+  .tali-diff-visual {
+    min-height: 460px;
+  }
+
+  .tali-diff-person-muted {
+    width: 92px;
+    height: 118px;
+    border-radius: 22px;
+  }
+
+  .tali-diff-person-featured {
+    width: 190px;
+    height: 238px;
+    border-radius: 28px;
+  }
+
+  .tali-diff-person-featured strong {
+    font-size: 20px;
+  }
+
+  .tali-diff-orbit {
+    width: 420px;
+  }
+
+  .tali-diff-orbit-2 {
+    width: 360px;
+  }
+
+  .floating-1 {
+    left: 6%;
+    top: 39%;
+  }
+
+  .floating-2 {
+    right: 5%;
+    top: 48%;
+  }
+
+  .floating-3 {
+    bottom: 15%;
+  }
+}
+
+.hero-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem 2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.hero-outline-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+
+.tali-team-section {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 20px 120px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0, 213, 255, 0.10), transparent 28%),
+    radial-gradient(circle at 80% 38%, rgba(152, 83, 255, 0.12), transparent 30%),
+    radial-gradient(circle at 50% 95%, rgba(0, 213, 255, 0.06), transparent 35%),
+    #070d1c;
+}
+
+.tali-team-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+}
+
+.tali-team-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(0, 213, 255, 0.05), transparent),
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.25) 100%);
+  pointer-events: none;
+}
+
+.tali-team-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.tali-team-header {
+  max-width: 860px;
+  margin: 0 auto 70px;
+  text-align: center;
+}
+
+.tali-team-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  color: #b8f5ff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  background: rgba(0, 213, 255, 0.06);
+  border: 1px solid rgba(0, 213, 255, 0.20);
+  box-shadow: inset 0 0 18px rgba(0, 213, 255, 0.06);
+}
+
+.tali-team-header h2 {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-weight: 900;
+}
+
+.tali-team-header h2 span {
+  background: linear-gradient(90deg, #00d5ff, #7063ff, #b457ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tali-team-subtitle {
+  max-width: 760px;
+  margin: 0 auto 18px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(17px, 1.8vw, 22px);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.tali-team-intro {
+  max-width: 790px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.tali-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px;
+  align-items: start;
+}
+
+.tali-member {
+  position: relative;
+  min-width: 0;
+}
+
+.tali-tooth-stage {
+  position: relative;
+  height: 430px;
+  margin-bottom: -92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.tali-tooth-glow {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  bottom: 36px;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.tali-member-diogo .tali-tooth-glow {
+  background: radial-gradient(circle, rgba(0, 213, 255, 0.55), transparent 68%);
+}
+
+.tali-member-helenilton .tali-tooth-glow {
+  background: radial-gradient(circle, rgba(164, 88, 255, 0.58), transparent 68%);
+}
+
+.tali-tooth-shape {
+  position: absolute;
+  width: min(420px, 82%);
+  height: 330px;
+  bottom: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.10), transparent 25%),
+    linear-gradient(180deg, rgba(8, 20, 42, 0.72), rgba(4, 10, 23, 0.94));
+  border: 2px solid rgba(0, 213, 255, 0.75);
+  box-shadow:
+    0 0 28px rgba(0, 213, 255, 0.38),
+    inset 0 0 34px rgba(0, 213, 255, 0.10);
+  clip-path: path("M 210 14 C 282 -8 360 30 386 104 C 412 178 364 249 329 319 C 305 367 258 357 260 294 C 262 236 158 236 160 294 C 162 357 115 367 91 319 C 56 249 8 178 34 104 C 60 30 138 -8 210 14 Z");
+}
+
+.tali-member-helenilton .tali-tooth-shape {
+  border-color: rgba(180, 87, 255, 0.82);
+  box-shadow:
+    0 0 30px rgba(180, 87, 255, 0.42),
+    inset 0 0 34px rgba(180, 87, 255, 0.10);
+}
+
+.tali-member-photo {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: min(340px, 100%);
+  height: 480px;
+  object-fit: cover;
+  object-position: top center;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+  transform: translateY(10px) scale(1.15);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+
+.tali-member-card {
+  position: relative;
+  z-index: 4;
+  min-height: 380px;
+  padding: 38px 36px 34px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(0, 213, 255, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(14, 24, 46, 0.94), rgba(7, 14, 31, 0.96));
+  border: 1px solid rgba(0, 213, 255, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 28px 80px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+}
+
+.tali-member-helenilton .tali-member-card {
+  border-color: rgba(180, 87, 255, 0.32);
+  background:
+    radial-gradient(circle at 80% 15%, rgba(180, 87, 255, 0.10), transparent 28%),
+    linear-gradient(180deg, rgba(14, 24, 46, 0.94), rgba(7, 14, 31, 0.96));
+}
+
+.tali-member-card::before {
+  content: "";
+  position: absolute;
+  right: 28px;
+  top: 34px;
+  width: 4px;
+  height: 80px;
+  border-radius: 999px;
+  background-image: radial-gradient(circle, rgba(0, 213, 255, 0.8) 1px, transparent 2px);
+  background-size: 4px 12px;
+  opacity: 0.8;
+}
+
+.tali-member-helenilton .tali-member-card::before {
+  background-image: radial-gradient(circle, rgba(180, 87, 255, 0.9) 1px, transparent 2px);
+}
+
+.tali-member-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  color: #00d5ff;
+  font-size: 28px;
+  border: 1px solid rgba(0, 213, 255, 0.28);
+  background: rgba(0, 213, 255, 0.07);
+  box-shadow: inset 0 0 22px rgba(0, 213, 255, 0.08);
+}
+
+.tali-member-helenilton .tali-member-icon {
+  color: #b457ff;
+  border-color: rgba(180, 87, 255, 0.32);
+  background: rgba(180, 87, 255, 0.08);
+}
+
+.tali-member-card h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: "Outfit", sans-serif;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 850;
+}
+
+.tali-member-diogo .tali-member-card h3 span,
+.tali-member-diogo .tali-member-card h3 {
+  color: #ffffff;
+}
+
+.tali-member-diogo .tali-member-card h3::first-letter {
+  color: inherit;
+}
+
+.tali-member-card h3 {
+  background: linear-gradient(90deg, #ffffff 0%, #00d5ff 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tali-member-helenilton .tali-member-card h3 {
+  background: linear-gradient(90deg, #ffffff 0%, #b457ff 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tali-member-card strong {
+  display: block;
+  max-width: 420px;
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.tali-member-card p {
+  max-width: 500px;
+  margin: 0 0 16px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 15px;
+  line-height: 1.72;
+  font-weight: 400;
+}
+
+.tali-member-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.tali-member-tags span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #93f5ff;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(0, 213, 255, 0.06);
+  border: 1px solid rgba(0, 213, 255, 0.22);
+}
+
+.tali-member-helenilton .tali-member-tags span {
+  color: #d6a2ff;
+  background: rgba(180, 87, 255, 0.07);
+  border-color: rgba(180, 87, 255, 0.24);
+}
+
+@media (max-width: 980px) {
+  .tali-team-grid {
+    grid-template-columns: 1fr;
+    gap: 72px;
+  }
+
+  .tali-tooth-stage {
+    height: 400px;
+  }
+
+  .tali-member-card {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .tali-team-section {
+    padding: 78px 16px 90px;
+  }
+
+  .tali-team-header {
+    margin-bottom: 48px;
+  }
+
+  .tali-team-header h2 {
+    font-size: clamp(36px, 11vw, 48px);
+  }
+
+  .tali-team-subtitle {
+    font-size: 16px;
+  }
+
+  .tali-team-intro {
+    font-size: 14px;
+  }
+
+  .tali-tooth-stage {
+    height: 330px;
+    margin-bottom: -70px;
+  }
+
+  .tali-tooth-shape {
+    width: min(330px, 88%);
+    height: 260px;
+  }
+
+  .tali-member-photo {
+    width: min(285px, 82%);
+    max-height: 330px;
+    transform: translateY(-18px);
+  }
+
+  .tali-member-card {
+    min-height: auto;
+    padding: 30px 24px 28px;
+    border-radius: 24px;
+  }
+
+  .tali-member-card h3 {
+    font-size: 28px;
+  }
+
+  .tali-member-card strong {
+    font-size: 16px;
+  }
+
+  .tali-member-card p {
+    font-size: 14px;
+  }
+}
+@keyframes carouselMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 0.75rem)); }
+}
+
+.tali-carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: carouselMarquee 25s linear infinite;
+  will-change: transform;
+}
+
+.tali-carousel-track:hover {
+  animation-play-state: paused;
+}
+
