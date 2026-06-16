@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const errorsData = [
   {
@@ -46,6 +46,20 @@ const errorsData = [
 const SwitchCard = ({ error, index }) => {
   const [isActive, setIsActive] = useState(false);
   const [animatingState, setAnimatingState] = useState(null); // 'to-solution' | 'to-error' | null
+  const [isVisible, setIsVisible] = useState(false);
+  const cardRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+    
+    if (cardRef.current) observer.observe(cardRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   const toggle = () => {
     const direction = isActive ? 'to-error' : 'to-solution';
@@ -55,7 +69,7 @@ const SwitchCard = ({ error, index }) => {
   };
 
   return (
-    <article className={`tali-switch-card fade-up delay-${(index % 4) + 1} ${isActive ? 'is-active' : ''} ${animatingState ? `animating-${animatingState}` : ''}`}>
+    <article ref={cardRef} className={`tali-switch-card fade-up delay-${(index % 4) + 1} ${isActive ? 'is-active' : ''} ${animatingState ? `animating-${animatingState}` : ''} ${isVisible ? 'is-visible' : ''}`}>
       <div className="tali-switch-card-inner">
         <div className="tali-switch-fragments"></div>
 
