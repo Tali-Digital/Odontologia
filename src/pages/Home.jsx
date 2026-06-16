@@ -1,11 +1,56 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 function Home() {
-  const [zoomImage, setZoomImage] = useState(null);
+  const [zoomIndex, setZoomIndex] = useState(null);
+
+  // Lógica do Carrossel (Arrastar e Autoplay)
+  const carouselRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragMoved, setDragMoved] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
+  useEffect(() => {
+    let animationId;
+    const scroll = () => {
+      if (carouselRef.current && !isDragging) {
+        const { scrollLeft, scrollWidth } = carouselRef.current;
+        if (scrollLeft >= scrollWidth / 2) {
+           carouselRef.current.scrollLeft = 0;
+        } else {
+           carouselRef.current.scrollLeft += 0.5; // Velocidade do scroll
+        }
+      }
+      animationId = requestAnimationFrame(scroll);
+    };
+    animationId = requestAnimationFrame(scroll);
+    return () => cancelAnimationFrame(animationId);
+  }, [isDragging]);
+
+  const handleMouseDown = (e) => {
+    setIsDragging(true);
+    setDragMoved(false);
+    setStartX(e.pageX - carouselRef.current.offsetLeft);
+    setScrollLeft(carouselRef.current.scrollLeft);
+  };
+  const handleMouseLeave = () => setIsDragging(false);
+  const handleMouseUp = () => setIsDragging(false);
+  const handleMouseMove = (e) => {
+    if (!isDragging) return;
+    setDragMoved(true);
+    e.preventDefault();
+    const x = e.pageX - carouselRef.current.offsetLeft;
+    const walk = (x - startX) * 2; 
+    carouselRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const totalImages = 17;
+  const nextZoom = (e) => { e.stopPropagation(); setZoomIndex(prev => prev >= totalImages ? 1 : prev + 1); };
+  const prevZoom = (e) => { e.stopPropagation(); setZoomIndex(prev => prev <= 1 ? totalImages : prev - 1); };
 
   return (
     <>
-      {zoomImage && (
+      {zoomIndex && (
         <div style={{
           position: 'fixed',
           inset: 0,
@@ -15,8 +60,10 @@ function Home() {
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'zoom-out'
-        }} onClick={() => setZoomImage(null)}>
-          <img src={zoomImage} alt="Zoom" style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', borderRadius: '12px' }} />
+        }} onClick={() => setZoomIndex(null)}>
+          <button onClick={prevZoom} style={{ position: 'absolute', left: '20px', background: 'rgba(255,255,255,0.2)', color: 'white', border: 'none', borderRadius: '50%', width: '50px', height: '50px', fontSize: '24px', cursor: 'pointer', zIndex: 10001, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>←</button>
+          <img src={`/depoimentos/Resultado (${zoomIndex}).webp`} alt={`Zoom ${zoomIndex}`} style={{ maxWidth: '90%', maxHeight: '90%', objectFit: 'contain', borderRadius: '12px' }} />
+          <button onClick={nextZoom} style={{ position: 'absolute', right: '20px', background: 'rgba(255,255,255,0.2)', color: 'white', border: 'none', borderRadius: '50%', width: '50px', height: '50px', fontSize: '24px', cursor: 'pointer', zIndex: 10001, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>→</button>
         </div>
       )}
 
@@ -27,11 +74,11 @@ function Home() {
         overflow: 'hidden',
         paddingBottom: '80px' /* Aumenta a distância para a base */
       }}>
-        <div className="container" style={{
+        <div className="container tali-hero-container" style={{
           paddingTop: '160px', 
           display: 'flex', 
           alignItems: 'center', 
-          gap: '2rem', /* Diminui o espaço entre o texto e a imagem (era 4rem) */
+          gap: '2rem',
           minHeight: '90vh',
           position: 'relative',
           zIndex: 2
@@ -68,26 +115,13 @@ function Home() {
               pointerEvents: 'none'
             }}></div>
 
-            <img src="/banner-hero-v2.webp" alt="Método TALÍ - Consultoria para Clínicas" style={{
+            <img src="/banner-hero-v3.webp" alt="Método TALÍ - Consultoria para Clínicas" style={{
               width: '100%',
               height: 'auto',
               display: 'block',
               position: 'relative',
               zIndex: 1,
-              maskImage: 'linear-gradient(to bottom, black 65%, transparent 95%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 65%, transparent 95%)',
             }} />
-            
-            {/* Bottom Fade Overlay */}
-            <div style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              width: '100%',
-              height: '35%',
-              background: 'linear-gradient(to top, var(--bg-dark), transparent)',
-              zIndex: 2
-            }}></div>
           </div>
 
           {/* Floating Card */}
@@ -98,8 +132,8 @@ function Home() {
             padding: '1.5rem',
             zIndex: 3,
           }}>
-            <h4 className="text-gradient" style={{ marginBottom: '0.2rem' }}>Metodologia</h4>
-            <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>Validada</div>
+            <h4 className="text-gradient" style={{ marginBottom: '0.2rem' }}>ROI Médio</h4>
+            <div style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>50x +</div>
           </div>
         </div>
         </div>
@@ -290,59 +324,59 @@ function Home() {
       <div className="section-divider"></div>
 
       {/* O Método TALÍ Section */}
-      <section id="metodo" className="radial-glow">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
-            <h2 className="fade-up">O Método TALÍ</h2>
-            <p style={{ margin: '0 auto' }}>5 pilares fundamentais para o crescimento previsível e sustentável.</p>
+      <section id="metodo" className="tali-method-section">
+        <div className="tali-method-container">
+          <div className="tali-method-header fade-up">
+            <span className="tali-method-badge">✦ PROCESSO DE CRESCIMENTO</span>
+            <h2>O Método TALÍ</h2>
+            <p>5 pilares fundamentais para transformar presença digital, atendimento e captação em crescimento previsível.</p>
           </div>
 
-
-
-          <div style={{ 
-            display: 'grid', 
-            gridTemplateColumns: '1fr 1fr', 
-            gap: '3rem', 
-            marginTop: '3rem' 
-          }}>
-            {[
-              { title: "1. Diagnóstico", desc: "Raio-x geral para clareza total sobre o público-alvo, metas e plano de ação.", icon: "🔍" },
-              { title: "2. Posicionamento", desc: "Construção de uma presença digital sólida que gera confiança imediata.", icon: "✨" },
-              { title: "3. Relacionamento", desc: "Transformar pacientes inativos em oportunidades sem aumentar gastos com anúncios.", icon: "🤝" },
-              { title: "4. Captação", desc: "Sistema contínuo de atração para trazer novos pacientes prontos para agendar.", icon: "📈" },
-              { title: "5. Atendimento", desc: "Treinamento de secretárias e implementação de IA para converter conversas em consultas.", icon: "💬" }
-            ].map((pilar, index) => {
-              const isRight = index % 2 === 1;
-              const marginTop = isRight ? '4rem' : '0'; // Causa o efeito zig-zag
-              const animClass = isRight ? 'slide-in-right' : 'slide-in-left';
-              return (
-                <div key={index} className={`metodo-card ${animClass}`} style={{ 
-                  display: 'flex', 
-                  alignItems: 'center', 
-                  gap: '2rem', 
-                  marginTop: marginTop,
-                  height: '100%', /* Cards do mesmo tamanho */
-                  animationDelay: `${index * 0.15}s`
-                }}>
-                  <div className="icon-bubble" style={{ flexShrink: 0 }}>{pilar.icon}</div>
-                  <div>
-                    <h3 className="text-gradient" style={{ marginBottom: '0.5rem', fontSize: '1.3rem' }}>{pilar.title}</h3>
-                    <p style={{ color: 'var(--text-main)', maxWidth: 'none', fontSize: '1.05rem', margin: 0 }}>{pilar.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
-            
-            {/* 6º Elemento: A logo da TALI para fechar o grid compondo com o card 5 */}
-            <div className="slide-in-right" style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginTop: '4rem',
-              animationDelay: '0.75s'
-            }}>
-              <img src="/logo-branca.png" alt="Talí Odontologia" style={{ maxWidth: '200px' }} />
+          <div className="tali-method-map">
+            <div className="tali-method-center">
+              <h3>Da estratégia à consulta marcada.</h3>
+              <p>Um processo completo para tirar a clínica do improviso e organizar o crescimento.</p>
             </div>
+
+            <article className="tali-method-step step-1 fade-up delay-1">
+              <div className="tali-method-icon">🔍</div>
+              <div>
+                <h3>1. Diagnóstico</h3>
+                <p>Raio-x estratégico da clínica, público, presença digital e oportunidades de crescimento.</p>
+              </div>
+            </article>
+
+            <article className="tali-method-step step-2 fade-up delay-3">
+              <div className="tali-method-icon">✨</div>
+              <div>
+                <h3>2. Posicionamento</h3>
+                <p>Construção de uma presença digital mais clara, profissional e confiável.</p>
+              </div>
+            </article>
+
+            <article className="tali-method-step step-3 fade-up delay-4">
+              <div className="tali-method-icon">🤝</div>
+              <div>
+                <h3>3. Relacionamento</h3>
+                <p>Reativação da base de pacientes e fortalecimento do relacionamento com contatos existentes.</p>
+              </div>
+            </article>
+
+            <article className="tali-method-step step-4 fade-up delay-5">
+              <div className="tali-method-icon">📈</div>
+              <div>
+                <h3>4. Captação</h3>
+                <p>Campanhas e fluxos para atrair novos pacientes qualificados todos os dias.</p>
+              </div>
+            </article>
+
+            <article className="tali-method-step step-5 fade-up delay-6">
+              <div className="tali-method-icon">💬</div>
+              <div>
+                <h3>5. Atendimento</h3>
+                <p>Padronização e profissionalização do atendimento para transformar conversas em consultas.</p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -354,28 +388,35 @@ function Home() {
         </div>
         
         {/* Container do Carrossel */}
-        <div style={{
-          overflow: 'hidden',
-          padding: '0 0 2rem 0',
-        }}>
+        <div 
+          ref={carouselRef}
+          onMouseDown={handleMouseDown}
+          onMouseLeave={handleMouseLeave}
+          onMouseUp={handleMouseUp}
+          onMouseMove={handleMouseMove}
+          style={{
+            overflow: 'hidden',
+            padding: '0 0 2rem 0',
+            cursor: isDragging ? 'grabbing' : 'grab'
+          }}
+        >
           <div className="tali-carousel-track">
-            {[1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7].map((item, idx) => (
-              <div key={idx} className="resultado-card" onClick={() => setZoomImage(`/imagem-resultado-${item}.png`)} style={{
+            {Array.from({length: 17}, (_, i) => i + 1).concat(Array.from({length: 17}, (_, i) => i + 1)).map((item, idx) => (
+              <div key={idx} className="resultado-card" onClick={() => { if(!dragMoved) setZoomIndex(item) }} style={{
                 flex: '0 0 auto',
                 width: '18vw', 
                 minWidth: '220px', 
                 aspectRatio: '9/16',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                padding: '1rem',
-                cursor: 'zoom-in'
+                padding: 0,
+                cursor: 'zoom-in',
+                overflow: 'hidden'
               }}>
-                <div className="icon-bubble" style={{ marginBottom: '1rem' }}>📱</div>
-                <p>Imagem {item}</p>
-                <span style={{ fontSize: '0.9rem', opacity: 0.5 }}>(Formato 9x16)</span>
+                <img 
+                  src={`/depoimentos/Resultado (${item}).webp`} 
+                  alt={`Resultado ${item}`} 
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
+                />
               </div>
             ))}
           </div>
