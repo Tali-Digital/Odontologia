@@ -50,12 +50,14 @@ const SwitchCard = ({ error, index }) => {
   const cardRef = useRef(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
     
     if (cardRef.current) observer.observe(cardRef.current);
     return () => observer.disconnect();
@@ -127,7 +129,7 @@ export default function ErrorsSection() {
           <span className="tali-errors-switch-badge fade-up">✦ DIAGNÓSTICO DOS PRINCIPAIS GARGALOS</span>
           <h2 className="fade-up delay-1">Os 8 Erros que Custam Caro à sua Clínica</h2>
           <p className="tali-errors-switch-subtitle fade-up delay-2">
-            Identifique o que está impedindo o seu crescimento hoje — e veja como o Método TALÍ resolve cada ponto na prática.
+            Identifique o que está impedindo o seu crescimento hoje e veja como o Método TALÍ resolve cada ponto na prática.
           </p>
         </div>
 
@@ -140,6 +142,7 @@ export default function ErrorsSection() {
         <div className="tali-errors-switch-cta fade-up delay-1">
           <p>
             Com o Método TALÍ, sua clínica não precisa improvisar, testar sem direção ou tentar resolver tudo sozinha.
+            <br></br>
             Nós estruturamos o processo para que o crescimento aconteça com mais clareza, confiança e previsibilidade.
           </p>
           <a href="#contato" className="tali-errors-switch-button">Quero aplicar isso na minha clínica</a>

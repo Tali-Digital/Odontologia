@@ -21,8 +21,7 @@ function Home() {
         }
       });
     }, {
-      threshold: 0.15,
-      rootMargin: "0px 0px -50px 0px"
+      threshold: 0.05
     });
 
     const elements = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .zoom-in, .just-fade');

@@ -2121,7 +2121,8 @@ p {
 }
 
 .tali-errors-switch-subtitle {
-  margin: 0 0 12px;
+  margin: 0 auto 12px;
+  max-width: 100%;
   color: rgba(255, 255, 255, 0.74);
   font-size: 18px;
   line-height: 1.6;
@@ -2600,7 +2601,8 @@ p {
 }
 
 .tali-errors-switch-cta p {
-  margin: 0 0 22px;
+  margin: 0 auto 22px;
+  max-width: 100%;
   color: rgba(255, 255, 255, 0.78);
   font-size: 17px;
   line-height: 1.75;
@@ -2671,7 +2673,7 @@ p {
   .tali-switch-card,
   .tali-switch-card-inner,
   .tali-switch-face {
-    min-height: 0;
+    min-height: 380px;
   }
 
   .tali-switch-face-solution {
